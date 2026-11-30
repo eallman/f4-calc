@@ -1,8 +1,82 @@
+# Nov 29, 2026:  f3 computations on 3-cycle, then tree
 # Sept 29, 2026:  f2 computations now using Julia
 #
 # Aug 26, 2026:   original Singular file
 
 using Oscar
+
+##
+# 3-cycle first
+# 3-cycle with a hybrid (NOT Patterson)
+#
+#           c
+#          /
+#         / 
+#        /__l1__
+#        \     /\
+#         \   /  \
+#          \ /    \
+#           |      b
+#           |
+#           a
+
+println("           c         ")
+println("          /          ")
+println("         /           ")
+println("        /__l1___      ")
+println("        \\     /\\     ")
+println("         \\   /  \\    ")
+println("          \\ /    \\    ")
+println("           |      b   ")
+println("           |          ")
+println("           a          ")
+
+# ring declarations
+
+R, (f2_ab, f2_ac, f2_ad, f2_bc, f2_bd, f2_cd, a, b, c, d,γ,h1,h2,l1) = 
+    polynomial_ring(QQ,[:f2_ab, :f2_ac, :f2_ad, :f2_bc, :f2_bd, :f2_cd, :a, :b, :c, :d,:γ, :h1, :h2, :l1],
+    internal_ordering=:degrevlex
+    )
+
+println("Ring R: \n")
+println("Variables:    ", symbols(R))
+println("Var Count:    ", nvars(R))
+# println("Base Field:   ", base_ring(R))
+# println("Term Order:   ", internal_ordering(R))
+
+# f2 parameterizations 
+p2_ab = a + b + γ^2*(h1+l1) + (1-γ)^2 * h2
+p2_ac = a + c + γ^2*(h1) + (1-γ)^2*(h2+l1)
+p2_ad = 0
+p2_bc = b + c + l1
+p2_bd = 0
+p2_cd = 0
+
+# f4 parameterizations
+# p4_abcd = (p2_ad + p2_bc - p2_ac - p2_bd)
+# p4_acdb = (p2_ab + p2_cd - p2_ad - p2_bc)
+# p4_adbc = (p2_ac + p2_bd - p2_ab - p2_cd)
+
+# f3 parameterizations
+# f4_baca = f3_a_bc
+println("\n**** Watch for multiplication by 1/2   ****\n")
+p3_a_bc = 1//2(p2_ab + p2_ac - p2_bc)
+
+# function for p3_a_bc
+g3(γ, h1, h2, l1, a) = 1//2*(2*γ^2*h1 + 2*γ^2*h2 + 2*γ^2*l1 - 4*γ*h2 - 2*γ*l1 + 2*a + 2*h2)
+g3(0,h1,h2,l1,a)
+g3(1,h1,h2,l1,a)
+
+println(g3(1//2,h1,h2,l1,a))
+println(g3(1//10,h1,h2,l1,a))
+println(g3(9//10,h1,h2,l1,a))
+
+# using Symbolics
+# @variables p q
+# println(g3(p/q,h1,h2,l1,a))
+##
+
+##
 
 # Timer setup
 t_start = time()
