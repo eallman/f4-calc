@@ -6,6 +6,93 @@
 using Oscar
 
 ##
+
+# # JAR example
+# using PhyloNetworks
+# using PhyloPlots
+
+# ntwk = readnewick("(c,((d,((a,b))#H1),#H1));")
+
+# plot(ntwk,style=:fulltree,curved=:none,
+#        majorhybridedgecolor = "deeppink4", minorhybridedgecolor = "deeppink4",
+#       tipoffset=0.2,
+#       edgecex=1.1, edgewidth=2, 
+#       nodecex = 1.2 );
+
+# Example for notess
+# 3-cycle with a hybrid (NOT Patterson)
+#
+#     c           d
+#      \         /
+#       \__l1___/
+#        \     /
+#         \   /  
+#          \ /    
+#           | l     
+#           |
+#          / \
+#         /   \
+#        b     a
+#    
+
+println("     c           d   ")
+println("      \\         /   ")
+println("       \\__l1___/    ")
+println("        \\     /     ")
+println("         \\   /      ")
+println("          \\ /       ")  
+println("           | l       ")   
+println("           |         ")
+println("          / \\       ")
+println("         /   \\      ")
+println("        b     a      ")
+println("                     ")
+
+# ring declarations
+R2, (f2_ac, f2_ad, f2_bc, f2_bd) = 
+    polynomial_ring(QQ,[:f2_ac, :f2_ad, :f2_bc, :f2_bd],
+    internal_ordering=:degrevlex
+    )
+
+R, (f2_ab, f2_ac, f2_ad, f2_bc, f2_bd, f2_cd, a, b, c, d, γ, l, l1, h1, h2) = 
+    polynomial_ring(QQ,[:f2_ab, :f2_ac, :f2_ad, :f2_bc, :f2_bd, :f2_cd, 
+                :a, :b, :c, :d, :γ, :l, :l1, :h1, :h2],
+    internal_ordering=:degrevlex
+    )
+
+println("Ring R: \n")
+println("Variables:    ", symbols(R))
+println("Var Count:    ", nvars(R))
+# println("Base Field:   ", base_ring(R))
+# println("Term Order:   ", internal_ordering(R))
+
+# f2 parameterizations 
+p2_ab = a + b
+p2_ac = a + c + l + γ^2*h1 + (1-γ)^2*(h2+l1)
+p2_ad = a + d + l + γ^2*(+l1) + (1-γ)^2*(h2)
+p2_bc = b + c + l + γ^2*h1 + (1-γ)^2*(h2+l1)
+p2_bd = b + d + l + γ^2*(+l1) + (1-γ)^2*(h2)
+p2_cd = c + d + l1
+
+# f4 parameterizations
+p4_abcd = 1//2*(p2_ad + p2_bc - p2_ac - p2_bd)
+p4_acdb = 1//2*(p2_ab + p2_cd - p2_ad - p2_bc)
+p4_adbc = 1//2*(p2_ac + p2_bd - p2_ab - p2_cd)
+
+
+E2 = [    p2_ab, p2_ac, p2_ad, p2_bc, p2_bd, p2_cd ]
+
+# E[1] - E[2]
+# E[1] - E[3]
+# E[2] - E[3]
+
+E4 = [p4_abcd, p4_acdb, p4_adbc]
+E4[1]
+E4[2] + E4[3]
+
+
+
+##
 # 3-cycle first
 # 3-cycle with a hybrid (NOT Patterson)
 #
@@ -74,7 +161,6 @@ println(g3(9//10,h1,h2,l1,a))
 # using Symbolics
 # @variables p q
 # println(g3(p/q,h1,h2,l1,a))
-##
 
 ##
 
