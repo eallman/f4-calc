@@ -69,9 +69,9 @@ println("Var Count:    ", nvars(R))
 # f2 parameterizations 
 p2_ab = a + b
 p2_ac = a + c + l + γ^2*h1 + (1-γ)^2*(h2+l1)
-p2_ad = a + d + l + γ^2*(+l1) + (1-γ)^2*(h2)
+p2_ad = a + d + l + γ^2*(h1+l1) + (1-γ)^2*h2
 p2_bc = b + c + l + γ^2*h1 + (1-γ)^2*(h2+l1)
-p2_bd = b + d + l + γ^2*(+l1) + (1-γ)^2*(h2)
+p2_bd = b + d + l + γ^2*(h1+l1) + (1-γ)^2*(h2)
 p2_cd = c + d + l1
 
 # f4 parameterizations
@@ -87,10 +87,60 @@ E2 = [    p2_ab, p2_ac, p2_ad, p2_bc, p2_bd, p2_cd ]
 # E[2] - E[3]
 
 E4 = [p4_abcd, p4_acdb, p4_adbc]
-E4[1]
 E4[2] + E4[3]
+E4[1]
+
+foreach(println, E4)
 
 
+##
+LL = solve_linear(E4[2],l)
+
+
+LL1 = ((1 - γ)^2 * h2 + (1//2) * γ^2 * h1 + l) // (γ * (1 - γ))
+
+g1(γ,l,h1, h2, l1) = 0
+g2(γ,l,h1,h2,l1) = -γ^2*l1 - 1//2*γ^2*h1 - γ^2*h2 + γ*l1 + 2*γ*h2 - l - h2
+g3(γ,l,h1,h2,l1) = γ^2*l1 + 1//2*γ^2*h1 + γ^2*h2 - γ*l1 - 2*γ*h2 + l + h2
+
+println(g3(1//2,l,h1,h2,l1))
+println(g3(1//10,l,h1,h2,l1))
+println(g3(9//10,l,h1,h2,l1))
+println(g3(1,l,h1,h2,l1))
+
+v = [γ,l,h1,h2,l1]
+G, L, H1, H2 = 1//2, 1, 1, 1
+
+L1 = evaluate(numerator(LL1), v, vals) // evaluate(denominator(LL1), v, vals)
+
+vals = [G,L,H1,H2,L1]
+g3(vals...)
+g2(vals...)
+
+
+
+##
+
+function format_pos_neg(p::MPolyRingElem)
+    pos_terms = [c * m for (c, m) in zip(coefficients(p), monomials(p)) if c > 0]
+    neg_terms = [(-c) * m for (c, m) in zip(coefficients(p), monomials(p)) if c < 0]
+
+    pos_str = isempty(pos_terms) ? "" : string(sum(pos_terms))
+    neg_str = isempty(neg_terms) ? "" : " - " * join(string.(neg_terms), " - ")
+
+    # Clean leading " - " if there were no positive terms
+    result = pos_str * neg_str
+    return isempty(pos_terms) ? lstrip(result) : result
+end
+
+function solve_linear(p::MPolyRingElem, var::MPolyRingElem)
+    degree(p, var) == 1 || error("Polynomial is not linear in $var")
+    A = derivative(p, var)
+    B = evaluate(p, [var], [0])
+    return -B // A
+end
+##
+using Symbolics
 
 ##
 # 3-cycle first
