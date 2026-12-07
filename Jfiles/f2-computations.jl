@@ -1,4 +1,5 @@
-# Nov 29, 2026:  f3 computations on 3-cycle, then tree
+# Dec 7,2026:     updated 4-1 cycle to make a hybrid
+# Nov 29, 2026:   f3 computations on 3-cycle, then tree
 # Sept 29, 2026:  f2 computations now using Julia
 #
 # Aug 26, 2026:   original Singular file
@@ -366,20 +367,13 @@ p4_abdc = -p4_abcd
 p4_acbd = -p4_acdb
 p4_adcb = -p4_adbc
 
-
 E2 = [    p2_ab, p2_ac, p2_ad, p2_bc, p2_bd, p2_cd ]
 
-# E[1] - E[2]
-# E[1] - E[3]
-# E[2] - E[3]
-
 E4 = [p4_abcd, p4_acdb, p4_adbc]
-# E4[2] + E4[3]
-# E4[1]
 
 foreach(println, E4)
 
-# for Section 5 in ToB id
+# for checking formulas Section 5 in ToB id
 println("f4_adcb, f4_acdb, f4_abdc")
 for x in [p4_adcb, p4_acdb, p4_abdc] println(x) end
 
