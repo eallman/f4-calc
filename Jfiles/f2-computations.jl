@@ -298,7 +298,16 @@ println("\nElapsed time: ", time() - t_start, " seconds")
 ##
 # Now do the 4₁-cycle:
 
-# draw picture later
+# update 12/7:  using traditional notation, not well vetted.
+
+println("              c               ")
+println("              |               ")
+println("         l1  / \\ l2          ")
+println("        b --    -- d          ")
+println("         h1  \\ / h2           ")
+println("              |               ")
+println("              a               ")
+println("                              ")
 
 R3, (f2_ab, f2_ac, f2_ad, f2_bc, f2_bd, f2_cd,γ, h1, h2, l1, l2) = 
     polynomial_ring(QQ,[:f2_ab, :f2_ac, :f2_ad, :f2_bc, :f2_bd, :f2_cd, 
@@ -318,12 +327,12 @@ println("Var Count:    ", nvars(R2))
 # println("Base Field:   ", base_ring(R2))
 # println("Term Order:   ", internal_ordering(R2))
 
-p2_ab = a + b + l1 + l2
-p2_ac = a + c + γ^2*h1 + (1-γ)^2*(h2+l2+l1)
-p2_ad = a + d + l1
-p2_bc = b + c + γ^2*(h1+l1+l2) + (1-γ)^2*h2
-p2_bd = b + d + l2
-p2_cd = c + d + γ^2*(h1+l1)+ (1 - γ)^2*(h2+l2)
+p2_ab = a + b + γ^2*h1 + (1-γ)^2*(h2+l2+l1)
+p2_ac = a + c + γ^2*(h1+l1)+ (1 - γ)^2*(h2+l2)
+p2_ad = a + d + γ^2*(h1+l1+l2) + (1-γ)^2*h2
+p2_bc = b + c + l1
+p2_bd = b + d + l1 + l2
+p2_cd = c + d + l2
 
 # f2 ideal
 T = ideal(R2, [
@@ -345,6 +354,34 @@ println(I)
 
 # Print execution time
 println("\nElapsed time: ", time() - t_start, " seconds")
+
+##
+
+# f4 parameterizations
+p4_abcd = 1//2*(p2_ad + p2_bc - p2_ac - p2_bd)
+p4_acdb = 1//2*(p2_ab + p2_cd - p2_ad - p2_bc)
+p4_adbc = 1//2*(p2_ac + p2_bd - p2_ab - p2_cd)
+
+p4_abdc = -p4_abcd
+p4_acbd = -p4_acdb
+p4_adcb = -p4_adbc
+
+
+E2 = [    p2_ab, p2_ac, p2_ad, p2_bc, p2_bd, p2_cd ]
+
+# E[1] - E[2]
+# E[1] - E[3]
+# E[2] - E[3]
+
+E4 = [p4_abcd, p4_acdb, p4_adbc]
+# E4[2] + E4[3]
+# E4[1]
+
+foreach(println, E4)
+
+# for Section 5 in ToB id
+println("f4_adcb, f4_acdb, f4_abdc")
+for x in [p4_adcb, p4_acdb, p4_abdc] println(x) end
 
 ##
 psi = hom(R2, R3, vcat(gens(R3), fill(zero(R3), 4)))
