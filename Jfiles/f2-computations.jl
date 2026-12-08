@@ -6,6 +6,8 @@
 
 using Oscar
 
+include("fns_f4_dev.jl");
+
 ##
 
 # # JAR example
@@ -479,4 +481,62 @@ G  = eliminate(T5, [a, b, c, d, e, h1, h2, l1, l2, l3])
 
 println("Totally mimics the 5-cycle for concordance factors.  No surprise here.")
 
+
+# f4 parameterizations
+# p4_abcd = 1//2*(p2_ad + p2_bc - p2_ac - p2_bd)
+# p4_acdb = 1//2*(p2_ab + p2_cd - p2_ad - p2_bc)
+# p4_adbc = 1//2*(p2_ac + p2_bd - p2_ab - p2_cd)
+
+# p4_abdc = -p4_abcd
+# p4_acbd = -p4_acdb
+# p4_adcb = -p4_adbc
+
+# {a,b,c,d}
+p4_abcd = f4_from_f2(p2_ad, p2_bc, p2_ac, p2_bd)
+p4_acdb = f4_from_f2(p2_ab, p2_cd, p2_ad, p2_bc)
+p4_adbc = f4_from_f2(p2_ac, p2_bd, p2_ab, p2_cd)
+#
+p4_abdc = -p4_abcd
+p4_acbd = -p4_acdb
+p4_adcb = -p4_adbc
+
+# {a,b,c,e}
+p4_abce = f4_from_f2(p2_ae, p2_bc, p2_ac, p2_be)
+p4_aceb = f4_from_f2(p2_ab, p2_ce, p2_ae, p2_bc)
+p4_aebc = f4_from_f2(p2_ac, p2_be, p2_ab, p2_ce)
+
+p4_abec = -p4_abce
+p4_acbe = -p4_aceb
+p4_aecb = -p4_aebc
+
+# {a,b,d,e}
+p4_abde = f4_from_f2(p2_ae, p2_bd, p2_ad, p2_be)
+p4_adeb = f4_from_f2(p2_ab, p2_de, p2_ae, p2_bd)
+p4_aebd = f4_from_f2(p2_ad, p2_be, p2_ab, p2_de)
+
+p4_abed = -p4_abde
+p4_adbe = -p4_adeb
+p4_aedb = -p4_aebd
+
+# {a,c,d,e}
+p4_acde = f4_from_f2(p2_ae, p2_cd, p2_ad, p2_ce)
+p4_adec = f4_from_f2(p2_ac, p2_de, p2_ae, p2_cd)
+p4_aecd = f4_from_f2(p2_ad, p2_ce, p2_ac, p2_de)
+
+p4_aced = -p4_acde
+p4_adce = -p4_adec
+p4_aedc = -p4_aecd
+
+# {b,c,d,e}
+p4_bcde = f4_from_f2(p2_be, p2_cd, p2_bd, p2_ce)
+p4_bdec = f4_from_f2(p2_bc, p2_de, p2_be, p2_cd)
+p4_becd = f4_from_f2(p2_bd, p2_ce, p2_bc, p2_de)
+
+p4_bced = -p4_bcde
+p4_bdce = -p4_bdec
+p4_bedc = -p4_becd
+
+p4_abce 
+p4_ceab
+p4_cedb
 
